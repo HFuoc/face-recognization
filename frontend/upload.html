@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🧠 Face Recognition System</h1>
+            <p>Advanced face recognition powered by CNN</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="recognize">Recognize</button>
+            <button class="nav-btn" data-tab="register">Register</button>
+            <button class="nav-btn" data-tab="database">Database</button>
+        </nav>
+
+        <!-- Recognize Tab -->
+        <section id="recognize" class="tab-content active">
+            <h2>Face Recognition</h2>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📸</div>
+                <p>Drop image here or click to upload</p>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </div>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <div id="resultContainer" class="result-container" style="display: none;">
+                <div class="image-preview">
+                    <img id="previewImage" src="" alt="Preview">
+                </div>
+                <div id="resultsList" class="results-list"></div>
+            </div>
+        </section>
+
+        <!-- Register Tab -->
+        <section id="register" class="tab-content">
+            <h2>Register New Face</h2>
+            <div class="form-group">
+                <label>Person Name:</label>
+                <input type="text" id="personName" placeholder="Enter person's name">
+            </div>
+
+            <div class="upload-area-multi" id="uploadAreaMulti">
+                <div class="upload-icon">📷</div>
+                <p>Drop images here or click to upload (multiple files)</p>
+                <input type="file" id="multiImageInput" accept="image/*" multiple hidden>
+            </div>
+
+            <div id="fileList" class="file-list"></div>
+
+            <button id="registerBtn" class="btn btn-primary" disabled>Register Face</button>
+            <div id="registerStatus" class="status-message"></div>
+        </section>
+
+        <!-- Database Tab -->
+        <section id="database" class="tab-content">
+            <h2>Registered Faces</h2>
+            <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+            <div id="facesList" class="faces-list"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
